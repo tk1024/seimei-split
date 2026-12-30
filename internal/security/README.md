@@ -10,8 +10,8 @@ npm ci --ignore-scripts
 (cd docs-site && npm ci --ignore-scripts)
 ```
 
-- npm で新しい版を選ぶときは公開から7日待つ。CI ではインストール前に両方の lock を読み、npm レジストリの公開日時と SHA-512 を照合する。取得できないときは失敗する。パッケージに同梱されたファイルは親の tarball で検証する。
-- Dependabot は週次で更新を確認する。セキュリティ更新の PR が7日以内に作られた場合も CI の検査は適用する。期間経過後に Test を再実行する。監査は High 以上で失敗する。
+- npm で新しい版を選ぶときは公開から3日（72時間）待つ。CI ではインストール前に両方の lock を読み、npm レジストリの公開日時と SHA-512 を照合する。取得できないときは失敗する。パッケージに同梱されたファイルは親の tarball で検証する。
+- Dependabot は週次で更新を確認する。セキュリティ更新の PR が3日未満に作られた場合も CI の検査は適用する。期間経過後に Test を再実行する。監査は High 以上で失敗する。
 - Test 成功後、同じリポジトリから main に向けた Dependabot の署名済み単一コミットで、npm のパッチまたはマイナーと判定できるものだけを squash マージする。更新対象は署名済みメッセージで判定する。間接依存の個々のバージョン差分は分類しない。GitHub Actions とメジャー更新は手動で確認する。
 - 自動マージを保留するには Test 完了前に PR を Draft にするか、hold ラベルを付ける。別のチェックが未完了なら、完了後に Merge tested npm updates を再実行する。マージ用ジョブでは PR のコードを実行しない。
 - UniDic の更新時は公式 ZIP と展開後の lex.csv を照合して internal/unidic/VERSION と lex.csv.sha256 を一緒に更新する。

@@ -47,15 +47,15 @@ test("test must succeed and only the optional comment may be skipped", () => {
   }
 });
 
-test("require seven full days and matching registry integrity", () => {
-  const now = Date.parse("2026-01-08T00:00:00Z");
+test("require three full days and matching registry integrity", () => {
+  const now = Date.parse("2026-01-04T00:00:00Z");
   const check = (time, integrity = "hash") => verifyRelease("lib", "1", "hash", {
     time: { 1: time }, versions: { 1: { dist: { integrity } } },
   }, now);
   const old = "2026-01-01T00:00:00Z";
   check(old);
-  assert.throws(() => check("2026-01-01T00:00:00.001Z"), /7 days/);
-  assert.throws(() => check(undefined), /7 days/);
-  assert.throws(() => check("invalid"), /7 days/);
+  assert.throws(() => check("2026-01-01T00:00:00.001Z"), /3 days/);
+  assert.throws(() => check(undefined), /3 days/);
+  assert.throws(() => check("invalid"), /3 days/);
   assert.throws(() => check(old, "wrong"), /integrity/);
 });
