@@ -23,7 +23,7 @@ jobs:
           package-manager-cache: false
 
       - name: Check dependencies before installing
-        run: node internal/security/check-locks.mjs
+        run: node internal/security/check-locks.mjs --root
 
       - run: npm audit --package-lock-only --audit-level=high
       - run: npm ci --ignore-scripts

@@ -24,7 +24,8 @@ export function eligible(pr, head, files, sha, repo) {
 }
 
 export function green(checks) {
-  return checks.some(c => c.workflow === "Test" && c.name === "test" && c.state === "SUCCESS") &&
+  const passed = name => checks.some(c => c.workflow === "Test" && c.name === name && c.state === "SUCCESS");
+  return passed("test") && passed("playground") &&
     checks.every(c => c.state === "SUCCESS" ||
       (c.workflow === "Test" && c.name === "comment" && c.state === "SKIPPED"));
 }

@@ -38,12 +38,16 @@ test("only signed Dependabot npm minor and patch updates", () => {
   assert.ok(!eligible(pr, head("minor"), [{ status: "modified", filename: "src/main.js" }], "tested", repo));
 });
 
-test("test must succeed and only the optional comment may be skipped", () => {
+test("both jobs must succeed and only the optional comment may be skipped", () => {
   const success = { name: "test", workflow: "Test", state: "SUCCESS" };
-  assert.ok(green([success, { name: "comment", workflow: "Test", state: "SKIPPED" }]));
+  const playground = { ...success, name: "playground" };
+  assert.ok(!green([success]));
+  assert.ok(!green([playground]));
+  assert.ok(green([success, playground, { name: "comment", workflow: "Test", state: "SKIPPED" }]));
   assert.ok(!green([]));
   for (const state of ["SKIPPED", "PENDING", "FAILURE", "CANCELLED"]) {
-    assert.ok(!green([success, { name: "additional", state }]));
+    assert.ok(!green([success, { ...playground, state }]));
+    assert.ok(!green([success, playground, { name: "additional", state }]));
   }
 });
 
