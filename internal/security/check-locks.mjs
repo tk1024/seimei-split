@@ -6,7 +6,17 @@ import { verifyRelease } from "./release-policy.mjs";
 const registry = "https://registry.npmjs.org/";
 const packages = new Map();
 
-for (const file of ["package-lock.json", "docs-site/package-lock.json"]) {
+const locks = new Map([
+  ["--root", "package-lock.json"],
+  ["--docs-site", "docs-site/package-lock.json"],
+]);
+const args = process.argv.slice(2);
+if (args.length > 1 || (args.length && !locks.has(args[0]))) {
+  throw Error("Usage: node internal/security/check-locks.mjs [--root | --docs-site]");
+}
+const files = args.length ? [locks.get(args[0])] : [...locks.values()];
+
+for (const file of files) {
   const lock = JSON.parse(readFileSync(file, "utf8"));
   if (lock.lockfileVersion !== 3 || !lock.packages[""]) throw Error(file);
   for (const [path, entry] of Object.entries(lock.packages)) {
@@ -54,4 +64,4 @@ async function check() {
 }
 
 await Promise.all(Array.from({ length: 6 }, check));
-console.log("Verified both locks (" + packages.size + " package names)");
+console.log(`Verified ${files.join(", ")} (${packages.size} package names)`);
