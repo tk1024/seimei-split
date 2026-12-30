@@ -91,7 +91,7 @@ function packVerified(words: string[]): string {
   const ordered = groups.flatMap((group) => group.sort());
   const packed = packWords(ordered);
   deepStrictEqual(unpackWords(packed), ordered);
-  return packed;
+  return JSON.stringify(packed);
 }
 
 function packVerifiedReadings(readings: Record<string, number>): string {
@@ -110,8 +110,8 @@ import { unpackWords } from "../packedWords.js";
 import type { PackedLexicon } from "../../core/types.js";
 
 export const lexicon: PackedLexicon = {
-  sei: unpackWords(${JSON.stringify(packVerified(lexicon.sei))}),
-  mei: unpackWords(${JSON.stringify(packVerified(lexicon.mei))}),
+  sei: unpackWords(${packVerified(lexicon.sei)}),
+  mei: unpackWords(${packVerified(lexicon.mei)}),
   folded: ${JSON.stringify(lexicon.folded)},
   maxSeiLen: ${lexicon.maxSeiLen},
   maxMeiLen: ${lexicon.maxMeiLen},
