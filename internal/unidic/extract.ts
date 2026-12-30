@@ -1,9 +1,9 @@
 import { createReadStream, mkdirSync, writeFileSync } from "node:fs";
 import { createInterface } from "node:readline";
-import { hiraganaToKatakana } from "../../src/core/normalize.js";
-import type { NameKind } from "../../src/core/types.js";
-import type { ExtractedEntry } from "./shared/types.js";
-import { SOURCE_FLAGS } from "./shared/types.js";
+import { hiraganaToKatakana } from "../../src/core/normalize.ts";
+import type { NameKind } from "../../src/core/types.ts";
+import type { ExtractedEntry } from "./shared/types.ts";
+import { SOURCE_FLAGS } from "./shared/types.ts";
 
 const LEX_CSV_PATH = "internal/vendor/unidic/current/lex.csv";
 const OUTPUT_PATH = "internal/.cache/unidic.tsv";
