@@ -169,6 +169,7 @@ function HowItWorksPage() {
 
       <section className="mb-10">
         <h2 className="text-xl font-bold mb-4">バンドルサイズ</h2>
+        <p className="mb-3 text-sm">各エントリポイントが読み込む共通ファイルを含みます。gzip はファイルごとに圧縮レベル9で計測しました。</p>
         <div className="overflow-x-auto">
           <table className="w-full text-sm border-collapse">
             <thead>
@@ -181,18 +182,18 @@ function HowItWorksPage() {
             <tbody>
               <tr className="border-b" style={{ borderColor: "var(--border)" }}>
                 <td className="py-2 px-3 font-mono">seimei-split</td>
-                <td className="py-2 px-3 font-mono">406 KB</td>
-                <td className="py-2 px-3 font-mono">187 KB</td>
+                <td className="py-2 px-3 font-mono">304 KB</td>
+                <td className="py-2 px-3 font-mono">120 KB</td>
               </tr>
               <tr className="border-b" style={{ borderColor: "var(--border)" }}>
                 <td className="py-2 px-3 font-mono">seimei-split/core</td>
-                <td className="py-2 px-3 font-mono">10 KB</td>
-                <td className="py-2 px-3 font-mono">4.6 KB</td>
+                <td className="py-2 px-3 font-mono">10.7 KB</td>
+                <td className="py-2 px-3 font-mono">4.8 KB</td>
               </tr>
               <tr className="border-b" style={{ borderColor: "var(--border)" }}>
                 <td className="py-2 px-3 font-mono">seimei-split/reading</td>
-                <td className="py-2 px-3 font-mono">483 KB</td>
-                <td className="py-2 px-3 font-mono">81 KB</td>
+                <td className="py-2 px-3 font-mono">76.6 KB</td>
+                <td className="py-2 px-3 font-mono">34.4 KB</td>
               </tr>
             </tbody>
           </table>

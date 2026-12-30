@@ -1,39 +1,59 @@
 import { describe, it, expect } from "vitest";
 import { packWords, unpackWords } from "../../src/data/packedWords";
+import { packReadings, unpackReadings } from "../../src/data/packedReadings";
 
-describe("packWords", () => {
-  it("文字数ごとに区切りなしで連結し、添字 + 1 を文字数にする", () => {
-    expect(packWords(["田中", "林", "佐々木", "山田"])).toEqual(["林", "山田田中", "佐々木"]);
+describe("表記の圧縮", () => {
+  it("直前の語と共通する部分を長さで表す", () => {
+    const words = ["山下", "山田", "山田太", "田中"];
+    expect(packWords(words)).toBe("0山下1田2太0田中");
+    expect(unpackWords("0山下1田2太0田中")).toEqual(words);
   });
 
-  it("該当する語がない文字数は空文字列で埋める", () => {
-    expect(packWords(["佐々木"])).toEqual(["", "", "佐々木"]);
+  it("空の辞書を復元する", () => {
+    expect(unpackWords(packWords([]))).toEqual([]);
   });
 
-  it("サロゲートペアを 1 文字として数える", () => {
-    expect(packWords(["𠮷田"])).toEqual(["", "𠮷田"]);
+  it("短くなる語や重複する語の順序を保つ", () => {
+    const words = ["林田", "林", "林", "林野", "林"];
+    expect(unpackWords(packWords(words))).toEqual(words);
   });
 
-  it("語がなければ空配列を返す", () => {
-    expect(packWords([])).toEqual([]);
+  it("サロゲートペアの上位だけが一致しても途中で切らない", () => {
+    const words = ["𠮷田", "𠮷野", "𠮸田"];
+    expect(packWords(words)).toBe("0𠮷田2野0𠮸田");
+    expect(unpackWords(packWords(words))).toEqual(words);
+  });
+
+  it("共通部分が9単位を超えても残りを省略しない", () => {
+    const prefix = "一二三四五六七八𠮷十";
+    const words = [prefix + "田", prefix + "山"];
+    expect(packWords(words)).toBe(`0${prefix}田8𠮷十山`);
+    expect(unpackWords(packWords(words))).toEqual(words);
+  });
+
+  it("区切りと衝突する半角数字は生成時に検出する", () => {
+    expect(() => packWords(["田1"])).toThrow(/田1/);
   });
 });
 
-describe("unpackWords", () => {
-  it("文字数ごとの連結を語に戻す", () => {
-    expect(unpackWords(["林", "山田田中", "佐々木"])).toEqual(["林", "山田", "田中", "佐々木"]);
+describe("読みの圧縮", () => {
+  it("共通のフラグを1つだけ保存し、キーの順序を保つ", () => {
+    const readings = { ユウ: 3, ユ: 3, ユー: 3, アイ: 3 };
+    const packed = packReadings(readings);
+    expect(packed[1]).toBe(3);
+    expect(Object.entries(unpackReadings(packed))).toEqual(Object.entries(readings));
   });
 
-  it("空のグループを読み飛ばす", () => {
-    expect(unpackWords(["", "", "佐々木"])).toEqual(["佐々木"]);
+  it("読みごとに異なるフラグも復元する", () => {
+    const readings = { アオ: 1, アオイ: 3, アオキ: 2 };
+    expect(unpackReadings(packReadings(readings))).toEqual(readings);
   });
 
-  it("サロゲートペアの途中で切らない", () => {
-    expect(unpackWords(["", "𠮷田山田"])).toEqual(["𠮷田", "山田"]);
+  it("空の読み辞書を復元する", () => {
+    expect(unpackReadings(packReadings({}))).toEqual({});
   });
 
-  it("packWords の出力から元の語を復元する", () => {
-    const words = ["林", "山田", "𠮷田", "佐々木", "愛新覚羅"];
-    expect(unpackWords(packWords(words)).sort()).toEqual([...words].sort());
+  it("符号化できない文字は生成時に検出する", () => {
+    expect(() => packReadings({ あ: 1 })).toThrow(/あ/);
   });
 });
