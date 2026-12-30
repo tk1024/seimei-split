@@ -1,4 +1,4 @@
-import { packWords, unpackWords } from "./packedWords.js";
+import { packWords, unpackWords } from "./packedWords.ts";
 
 // Shift katakana down to start just after the prefix digits. The most common
 // kana then take one byte in UTF-8, and each still occupies one UTF-16 unit.

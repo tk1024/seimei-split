@@ -1,9 +1,9 @@
 import { deepStrictEqual } from "node:assert";
 import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
-import { foldVariants } from "../../src/core/normalize.js";
-import { packWords, unpackWords } from "../../src/data/packedWords.js";
-import { packReadings, unpackReadings } from "../../src/data/packedReadings.js";
-import type { NameKind, PackedLexicon, ReadingData } from "../../src/core/types.js";
+import { foldVariants } from "../../src/core/normalize.ts";
+import { packWords, unpackWords } from "../../src/data/packedWords.ts";
+import { packReadings, unpackReadings } from "../../src/data/packedReadings.ts";
+import type { NameKind, PackedLexicon, ReadingData } from "../../src/core/types.ts";
 
 const INPUT_PATH = "internal/.cache/unidic.tsv";
 const VERSION_PATH = "internal/unidic/VERSION";
