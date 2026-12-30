@@ -9,7 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@tanstack/react-router": "^1.120.8",
+    "@tanstack/react-router": "^1.172.1",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },
