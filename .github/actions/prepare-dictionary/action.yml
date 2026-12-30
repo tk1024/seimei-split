@@ -5,10 +5,10 @@ runs:
   using: composite
   steps:
     - name: Restore UniDic
-      uses: actions/cache@v4
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: internal/vendor/unidic/current
-        key: unidic-${{ hashFiles('internal/unidic/VERSION') }}
+        key: unidic-${{ hashFiles('internal/unidic/VERSION', 'internal/unidic/lex.csv.sha256') }}
 
     - name: Download UniDic
       shell: bash
