@@ -5,6 +5,17 @@ import { foldVariants } from "../../src/core/normalize";
 import { lexicon } from "../../src/data/bundled";
 import { reading } from "../../src/reading";
 
+it.each(["sei", "mei"] as const)("%s は先頭文字の収録語数が多い順、同数なら辞書順に並ぶ", (kind) => {
+  const words = lexicon[kind];
+  const counts = new Map<number, number>();
+  for (const word of words) {
+    const first = word.codePointAt(0)!;
+    counts.set(first, (counts.get(first) ?? 0) + 1);
+  }
+  const count = (word: string) => counts.get(word.codePointAt(0)!)!;
+  expect(words).toEqual([...words].sort().sort((a, b) => count(b) - count(a)));
+});
+
 describe("生成した辞書の folded", () => {
   const entries = Object.entries(lexicon.folded);
 
