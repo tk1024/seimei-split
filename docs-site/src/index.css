@@ -1016,6 +1016,9 @@ main:has(.guide) .art {
     min-height: 42px;
     margin-right: 0;
   }
+  #features li {
+    text-wrap: balance;
+  }
   .doc h2 {
     font-size: 22px;
   }
