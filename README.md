@@ -37,21 +37,21 @@ result.candidates.length; // 3
 <details open>
 <summary>姓名を分ける（田中太郎・綾瀬はるか・髙橋大輔）</summary>
 
-[![氏名を1文字ずつ入力し、姓と名が更新される様子を示す操作デモ](./docs/split.gif)](https://tk1024.github.io/seimei-split/)
+[![氏名を1文字ずつ入力し、姓と名が更新される様子を示す操作デモ](./docs/split-typing.gif)](https://tk1024.github.io/seimei-split/)
 
 </details>
 
 <details>
 <summary>「候補を調べる」で分割候補とスコアを比べる</summary>
 
-[![「田中太郎」を入力し、空白の有無で候補と判定理由が変わる様子を示す操作デモ](./docs/analyze.gif)](https://tk1024.github.io/seimei-split/?name=田中太郎)
+[![「田中太郎」を入力し、空白の有無で候補と判定理由が変わる様子を示す操作デモ](./docs/analyze-typing.gif)](https://tk1024.github.io/seimei-split/?name=田中太郎)
 
 </details>
 
 <details>
 <summary>複数の氏名を一括で分ける（表・テキスト）</summary>
 
-[![氏名を1行ずつ入力し、一括分割の結果を表からテキストに切り替える操作デモ](./docs/batch.gif)](https://tk1024.github.io/seimei-split/?name=田中太郎%0A佐藤花子%0A綾瀬はるか)
+[![氏名を1行ずつ入力し、一括分割の結果を表からテキストに切り替える操作デモ](./docs/batch-typing.gif)](https://tk1024.github.io/seimei-split/?name=田中太郎%0A佐藤花子%0A綾瀬はるか)
 
 </details>
 
