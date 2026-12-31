@@ -11,12 +11,12 @@ function DocsPage() {
     <Guide title="ドキュメント" description="Node.js とブラウザで日本語の氏名を姓と名に分けます。">
       <Section id="features" title="特徴">
         <ul>
-          <li><strong>空白のない氏名</strong> — 「田中太郎」を「田中」と「太郎」に分けます。</li>
-          <li><strong>旧字体・異体字</strong> — 「髙」と「高」を同じ字として照合し、結果には入力時の表記を残します。</li>
-          <li><strong>分割候補と信頼度</strong> — <code>analyze</code> で候補を比較し、判定理由を確認できます。</li>
-          <li><strong>オフライン動作</strong> — 同梱の辞書を使うため、氏名を外部に送信せずに処理できます。</li>
-          <li><strong>同期 API</strong> — <code>split</code> を呼び出すと、その場で姓と名が返ります。</li>
-          <li><strong>TypeScript 対応</strong> — 引数や戻り値の型定義を同梱しています。</li>
+          <li><strong>空白のない氏名</strong> — 「田中太郎」から「田中」と「太郎」への自動分割</li>
+          <li><strong>旧字体・異体字</strong> — 「髙」と「高」を同じ字として照合し、入力時の表記を保持</li>
+          <li><strong>分割候補と信頼度</strong> — <code>analyze</code> による候補の比較と判定理由の確認</li>
+          <li><strong>オフライン動作</strong> — 同梱辞書を使い、氏名を外部に送信せずに処理</li>
+          <li><strong>同期 API</strong> — <code>split</code> の呼び出しと同時に姓と名を取得</li>
+          <li><strong>TypeScript 対応</strong> — 引数と戻り値の型定義を同梱</li>
         </ul>
         <p><Link to="/">Playground で試す →</Link></p>
       </Section>
