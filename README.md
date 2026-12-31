@@ -128,13 +128,13 @@ score = matchScore(姓) + matchScore(名) + seiHitBonus + lengthScore + pairBonu
 
 ## バンドルサイズ
 
-各エントリポイントが読み込む共通ファイルを含みます。gzip はファイルごとに圧縮レベル9で計測しました。
+各エントリポイントが読み込む共通ファイルを含みます。ファイルごとに gzip（圧縮レベル9）と Brotli（品質6・11）で圧縮し、それぞれのサイズを合計しました。1 KB は 1,000 バイトです。
 
-| エントリポイント | 生サイズ | gzip |
-|---|---|---|
-| `seimei-split`（辞書同梱） | 304 KB | 120 KB |
-| `seimei-split/core`（辞書なし） | 10.7 KB | 4.8 KB |
-| `seimei-split/reading`（読みデータ） | 76.6 KB | 34.4 KB |
+| エントリポイント | 圧縮前 | gzip 9 | Brotli 6 | Brotli 11 |
+|---|---:|---:|---:|---:|
+| `seimei-split`（辞書同梱） | 283.4 KB | 110.5 KB | 107.5 KB | 96.7 KB |
+| `seimei-split/core`（辞書なし） | 10.6 KB | 4.8 KB | 4.5 KB | 3.9 KB |
+| `seimei-split/reading`（読みデータ） | 76.6 KB | 34.3 KB | 34.3 KB | 31.7 KB |
 
 読みデータは別エントリなので、`seimei-split/reading` を import しない限りバンドルに含まれません。
 
