@@ -1,11 +1,14 @@
-export function Hero() {
+export function Hero({
+  title = "Playground",
+  description = "日本語の氏名を姓と名に分けてみましょう。",
+}: { title?: string; description?: string }) {
   return (
     <div className="hero">
       <div>
         <h1>
-          Playground<span>.</span>
+          {title}<span>.</span>
         </h1>
-        <p>日本語の氏名を姓と名に分けてみましょう。</p>
+        <p>{description}</p>
       </div>
       <svg className="art" fill="none" viewBox="0 0 520 180" aria-hidden="true">
         <circle cx="345" cy="83" r="64" fill="#ffdddd" />

@@ -1,5 +1,6 @@
 /* Adapted from tk1024/yubin (MIT). See public/yubin-LICENSE.txt. */
 :root {
+  color-scheme: only light;
   font-family:
     Inter,
     -apple-system,
@@ -525,8 +526,15 @@ footer {
   .top {
     height: 60px;
   }
+  .brand {
+    font-size: 23px;
+  }
   nav {
-    gap: 17px;
+    font-size: 13px;
+    gap: 14px;
+  }
+  nav a {
+    gap: 5px;
   }
   .lookup {
     min-height: 0;
@@ -636,60 +644,6 @@ td button {
   background: #fff2d9;
   color: #945110;
 }
-.doc {
-  max-width: 800px;
-  margin: 40px auto;
-  line-height: 1.85;
-  overflow-wrap: anywhere;
-}
-.doc h1 {
-  font-size: 35px;
-  line-height: 1.4;
-  letter-spacing: 0;
-}
-.doc h2 {
-  margin: 32px 0 12px;
-  font-size: 21px;
-  line-height: 1.5;
-}
-.doc p {
-  margin: 12px 0;
-}
-.doc a {
-  color: var(--red);
-  display: inline;
-}
-.doc pre {
-  margin: 14px 0;
-  border-radius: 12px;
-  line-height: 1.75;
-  font-size: 14px;
-}
-.doc h3 {
-  margin: 26px 0 6px;
-}
-.doc p code {
-  color: inherit;
-  background: #8ea1bc20;
-  padding: 2px 6px;
-  border-radius: 4px;
-}
-:root.dark {
-  background: #101927;
-  color: #f2f6ff;
-  --muted: #b5c6d7;
-  --border: #394860;
-  --red: #ff8187;
-}
-:root.dark :is(.lookup, header) {
-  background: #1b293b;
-}
-:root.dark :is(.hero p, .private, .switch, nav, .modes button, footer) {
-  color: var(--muted);
-}
-:root.dark .modes button[aria-pressed="true"] {
-  color: var(--red);
-}
 @media (max-width: 650px) {
   .brand {
     font-size: 20px;
@@ -711,6 +665,11 @@ td button {
     min-height: 40px;
     min-width: 40px;
   }
+  nav .playground-link {
+    width: auto;
+    padding-inline: 5px;
+  }
+  nav .playground-link svg,
   nav a span {
     display: none;
   }
@@ -730,9 +689,6 @@ td button {
   h1 {
     font-size: clamp(30px, 8vw, 42px);
     letter-spacing: -1.4px;
-  }
-  .doc h1 {
-    font-size: 26px;
   }
   .modes button {
     font-size: 13px;
@@ -795,19 +751,12 @@ td button {
   color: #a3b2c9;
   font-style: italic;
 }
-.doc pre.editor {
-  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
-}
-.doc pre.editor code {
-  line-height: inherit;
-}
 @media (max-width: 650px) {
   .editor .str {
     display: inline-block;
     max-width: 100%;
     vertical-align: top;
   }
-  .doc pre.editor,
   .editor pre {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
@@ -825,36 +774,6 @@ footer div {
   display: flex;
   gap: 14px;
 }
-.doc a:hover {
-  text-decoration: underline;
-}
-.doc th {
-  font-size: 14px;
-}
-.doc :is(h2, h3) {
-  scroll-margin: 20px;
-}
-.dark .examples button {
-  background: #30415a;
-  color: #e5edff;
-}
-.dark .examples button:hover {
-  background: #4a3344;
-  color: #ffb2b7;
-}
-.dark .marker {
-  background: #462638;
-}
-.dark .switch input:checked {
-  background: #df303b;
-}
-.dark dl > div,
-.dark .modes {
-  border-color: var(--border);
-}
-.dark #erase:hover {
-  color: white;
-}
 @media (max-width: 360px) {
   .modes button svg {
     display: none;
@@ -862,8 +781,8 @@ footer div {
   .modes button {
     font-size: 12px;
   }
-  .brand {
-    font-size: 18px;
+  .brand svg {
+    display: none;
   }
   .hero .art {
     top: 25px;
@@ -875,32 +794,16 @@ footer div {
   background: #43b68d18;
   font-weight: 600;
 }
-.doc > a:first-child {
-  display: inline-block;
-  margin-bottom: 18px;
-}
-.doc :is(th, td):first-child {
-  min-width: 5.8em;
-}
-.doc :is(th, td) {
-  padding: 12px 8px;
-}
-.doc td:first-child {
-  font-weight: 600;
-}
-.doc thead {
-  background: #899fbe12;
-}
-.doc table {
-  margin: 16px 0;
-}
-.doc h2 + p {
-  margin-top: 0;
-}
 .out th {
   white-space: nowrap;
 }
 @media (max-width: 380px) {
+  .brand {
+    font-size: 18px;
+  }
+  nav {
+    font-size: 12px;
+  }
   .out table {
     font-size: 12px;
   }
@@ -918,9 +821,6 @@ footer div {
   .submit {
     padding: 0 10px;
   }
-  .doc h2 {
-    font-size: 19px;
-  }
   .conf {
     padding: 3px;
   }
@@ -935,4 +835,198 @@ footer div {
 }
 .editor .bar h2 {
   flex-shrink: 0;
+}
+
+body:has(.guide) {
+  background: white;
+}
+header:has(+ main .guide) {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+main:has(.guide) .hero {
+  height: auto;
+  padding: 30px 0;
+  border-bottom: 1px solid var(--border);
+}
+main:has(.guide) h1 {
+  font-size: clamp(32px, 4vw, 46px);
+  letter-spacing: -0.04em;
+}
+main:has(.guide) .hero p {
+  font-size: 15px;
+  color: #51627a;
+  line-height: 1.85;
+}
+main:has(.guide) .art {
+  width: 32%;
+}
+.guide {
+  display: grid;
+  grid-template-columns: 235px minmax(0, 1fr);
+  gap: 6%;
+  padding: 38px 0 80px;
+}
+.guide aside {
+  position: sticky;
+  top: 104px;
+  align-self: start;
+  max-height: calc(100dvh - 125px);
+  overflow: auto;
+  border-right: 1px solid var(--border);
+}
+.guide summary {
+  display: none;
+}
+.guide aside strong {
+  display: block;
+  margin: 18px 12px 5px;
+  font-size: 12px;
+  color: #58697e;
+  letter-spacing: 0.06em;
+}
+.guide aside a {
+  font-size: 14px;
+  padding: 6px 12px;
+  color: #465671;
+  border-radius: 7px;
+  margin-right: 18px;
+}
+.guide aside a:hover {
+  color: var(--red);
+}
+.guide aside a[aria-current] {
+  background: #fff1f1;
+  color: #c82434;
+  font-weight: 700;
+}
+.doc {
+  max-width: 790px;
+  min-width: 0;
+  color: #35465e;
+  font-size: 15px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+.doc section {
+  scroll-margin-top: 94px;
+}
+.doc section + section {
+  padding-top: 32px;
+  margin-top: 44px;
+  border-top: 1px solid var(--border);
+}
+.doc h2 {
+  color: #17253c;
+  font-size: 25px;
+  line-height: 1.35;
+  margin-bottom: 20px;
+  letter-spacing: -0.025em;
+}
+.doc p,
+.doc ul {
+  margin: 15px 0;
+}
+.doc ul {
+  padding-left: 1.4em;
+}
+.doc li {
+  margin: 6px 0;
+}
+.doc li::marker {
+  color: var(--red);
+}
+.doc a {
+  display: inline;
+  color: #c52736;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.doc :not(pre) > code {
+  background: #f0f3f8;
+  color: #243956;
+  padding: 2px 5px;
+  border-radius: 4px;
+  font-size: 0.93em;
+}
+.example {
+  border-radius: 12px;
+  margin: 16px 0;
+}
+.example .row {
+  padding: 6px 21px 0;
+  font: 600 12px / 1.6 system-ui;
+  color: #adbed6;
+}
+.example pre {
+  padding-top: 8px;
+  line-height: 1.75;
+}
+.doc table {
+  margin: 18px 0;
+  line-height: 1.65;
+}
+.doc :is(th, td) {
+  border: 1px solid var(--border);
+  padding: 10px 14px;
+}
+.doc :is(th, td):first-child {
+  min-width: 6.5em;
+  font-weight: 600;
+}
+.doc thead {
+  background: #f6f8fb;
+}
+#sizes :is(th, td):not(:first-child) {
+  text-align: right;
+  white-space: nowrap;
+}
+@media (max-width: 800px) {
+  main:has(.guide) .art {
+    display: none;
+  }
+  main:has(.guide) .hero {
+    padding: 25px 0;
+  }
+  main:has(.guide) .hero p {
+    font-size: 14px;
+  }
+  .guide {
+    display: block;
+    padding-top: 18px;
+  }
+  .guide aside {
+    position: static;
+    max-height: none;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 0 12px;
+    margin-bottom: 24px;
+  }
+  .guide summary {
+    display: list-item;
+    cursor: pointer;
+    padding: 12px 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .guide aside a {
+    min-height: 42px;
+    margin-right: 0;
+  }
+  .doc h2 {
+    font-size: 22px;
+  }
+  .doc :is(th, td) {
+    padding: 8px 5px;
+    font-size: 12px;
+  }
+  .example .row {
+    padding: 6px 14px 0;
+  }
+  .example code {
+    font-size: 12px;
+  }
 }
