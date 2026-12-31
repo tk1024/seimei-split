@@ -84,11 +84,17 @@ function buildLexicon(entries: RawEntry[]): { lexicon: PackedLexicon; reading: R
   };
 }
 
-// Preserve the public lexicon order: code point length, then UTF-16 order.
+// Share prefixes across word lengths. Packing larger initial groups first
+// improves gzip and Brotli compression; ties retain UTF-16 lexical order.
 function packVerified(words: string[]): string {
-  const groups: string[][] = [];
-  for (const word of words) (groups[[...word].length] ??= []).push(word);
-  const ordered = groups.flatMap((group) => group.sort());
+  const groups = new Map<number, string[]>();
+  for (const word of [...words].sort()) {
+    const initial = word.codePointAt(0)!;
+    const group = groups.get(initial);
+    if (group) group.push(word);
+    else groups.set(initial, [word]);
+  }
+  const ordered = [...groups.values()].sort((a, b) => b.length - a.length).flat();
   const packed = packWords(ordered);
   deepStrictEqual(unpackWords(packed), ordered);
   return JSON.stringify(packed);
