@@ -37,14 +37,14 @@ result.candidates.length; // 3
 <details open>
 <summary>姓名を分ける（田中太郎・綾瀬はるか・髙橋大輔）</summary>
 
-[![入力例を切り替えて姓と名を確認する操作デモ](./docs/split.gif)](https://tk1024.github.io/seimei-split/)
+[![氏名を1文字ずつ入力し、姓と名が更新される様子を示す操作デモ](./docs/split.gif)](https://tk1024.github.io/seimei-split/)
 
 </details>
 
 <details>
 <summary>「候補を調べる」で分割候補とスコアを比べる</summary>
 
-[![「候補を調べる」で分割位置ごとのスコアと辞書の一致を確認する操作デモ](./docs/analyze.gif)](https://tk1024.github.io/seimei-split/?name=田中太郎)
+[![「田中太郎」を入力し、空白の有無で候補と判定理由が変わる様子を示す操作デモ](./docs/analyze.gif)](https://tk1024.github.io/seimei-split/?name=田中太郎)
 
 </details>
 
