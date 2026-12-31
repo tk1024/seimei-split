@@ -1030,3 +1030,17 @@ main:has(.guide) .art {
     font-size: 12px;
   }
 }
+@media (max-width: 520px) {
+  #sizes tr {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  #sizes tr > th:first-child {
+    grid-column: 1 / -1;
+    background: #f6f8fb;
+  }
+  #sizes :is(th, td) {
+    padding-inline: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+}

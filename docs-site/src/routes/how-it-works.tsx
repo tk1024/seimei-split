@@ -115,13 +115,15 @@ function HowItWorksPage() {
       </Section>
 
       <Section id="sizes" title="バンドルサイズ">
-        <p>各エントリポイントが読み込む共通ファイルを含みます。gzip はファイルごとに圧縮レベル9で計測しました。</p>
+        <p>各エントリポイントが読み込む共通ファイルを含みます。ファイルごとに gzip（圧縮レベル9）と Brotli（品質6・11）で圧縮し、それぞれのサイズを合計しました。1 KB は 1,000 バイトです。</p>
         <table>
-          <thead><tr><th>エントリポイント</th><th>圧縮前</th><th>gzip</th></tr></thead>
+          <thead>
+            <tr><th>エントリポイント</th><th>圧縮前</th><th>gzip 9</th><th>Brotli 6</th><th>Brotli 11</th></tr>
+          </thead>
           <tbody>
-            <tr><td>seimei-split</td><td>304 KB</td><td>120 KB</td></tr>
-            <tr><td>seimei-split/core</td><td>10.7 KB</td><td>4.8 KB</td></tr>
-            <tr><td>seimei-split/reading</td><td>76.6 KB</td><td>34.4 KB</td></tr>
+            <tr><th scope="row">seimei-split</th><td>283.4 KB</td><td>110.5 KB</td><td>107.5 KB</td><td>96.7 KB</td></tr>
+            <tr><th scope="row">seimei-split/core</th><td>10.6 KB</td><td>4.8 KB</td><td>4.5 KB</td><td>3.9 KB</td></tr>
+            <tr><th scope="row">seimei-split/reading</th><td>76.6 KB</td><td>34.3 KB</td><td>34.3 KB</td><td>31.7 KB</td></tr>
           </tbody>
         </table>
         <p><Link to="/docs">導入方法を読む →</Link></p>
