@@ -59,6 +59,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
             seimei-split
           </Link>
           <nav aria-label="メインメニュー">
+            <Link to="/" activeOptions={{ exact: true }} className="playground-link">
+              <Icon name="code" />
+              Playground
+            </Link>
             <Link to="/docs" aria-label="ドキュメント">
               <Icon name="book" />
               <span>ドキュメント</span>

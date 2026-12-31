@@ -526,8 +526,15 @@ footer {
   .top {
     height: 60px;
   }
+  .brand {
+    font-size: 23px;
+  }
   nav {
-    gap: 17px;
+    font-size: 13px;
+    gap: 14px;
+  }
+  nav a {
+    gap: 5px;
   }
   .lookup {
     min-height: 0;
@@ -658,6 +665,11 @@ td button {
     min-height: 40px;
     min-width: 40px;
   }
+  nav .playground-link {
+    width: auto;
+    padding-inline: 5px;
+  }
+  nav .playground-link svg,
   nav a span {
     display: none;
   }
@@ -769,8 +781,8 @@ footer div {
   .modes button {
     font-size: 12px;
   }
-  .brand {
-    font-size: 18px;
+  .brand svg {
+    display: none;
   }
   .hero .art {
     top: 25px;
@@ -786,6 +798,12 @@ footer div {
   white-space: nowrap;
 }
 @media (max-width: 380px) {
+  .brand {
+    font-size: 18px;
+  }
+  nav {
+    font-size: 12px;
+  }
   .out table {
     font-size: 12px;
   }
