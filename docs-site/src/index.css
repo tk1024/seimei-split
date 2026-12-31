@@ -587,6 +587,9 @@ footer {
 .mini button[aria-pressed="true"] {
   color: var(--red);
 }
+.results:focus-visible {
+  outline-offset: -3px;
+}
 .results {
   padding-top: 19px;
 }
@@ -697,7 +700,16 @@ td button {
     height: 26px;
   }
   nav {
-    gap: 12px;
+    gap: 0;
+  }
+  nav > * {
+    width: clamp(38px, 11vw, 44px);
+    height: 44px;
+    justify-content: center;
+  }
+  .mini button, .mini label, td button {
+    min-height: 40px;
+    min-width: 40px;
   }
   nav a span {
     display: none;
@@ -849,9 +861,6 @@ footer div {
   }
   .modes button {
     font-size: 12px;
-  }
-  .top nav {
-    gap: 8px;
   }
   .brand {
     font-size: 18px;

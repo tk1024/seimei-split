@@ -4,6 +4,8 @@ import { Icon } from "./Icon";
 // Only the TypeScript and JSON syntax used by these examples. React escapes
 // text nodes, including arbitrary names entered in the playground.
 function highlight(text: string) {
+  // Avoid creating thousands of spans for large batches. Copy still uses the full text.
+  if (text.length > 12_000) return text;
   const pattern =
     /"(?:\\.|[^"\\])*"|\/\/[^\r\n]*|\b(?:import|from|const|type|if|return|declare|interface|string|boolean|number|true|false|null|[A-Z]\w*)\b|-?\b\d+(?:\.\d+)?(?:e[+-]?\d+)?\b|\b\w+(?=\(|\??:)/g;
   const parts: ReactNode[] = [];

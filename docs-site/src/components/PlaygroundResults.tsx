@@ -80,16 +80,18 @@ export function SingleResult({ analysis, showCandidates }: { analysis: Analysis;
   );
 }
 
-function serialize(rows: LineResult[], confidence: boolean, delimiter: string) {
+function serialize(rows: LineResult[], confidence: boolean, delimiter: string, spreadsheet = false) {
   const header = ["input", "sei", "mei"];
   if (confidence) header.push("confidence");
   const lines = rows.map(({ input, analysis }) => {
     const fields = [input, analysis.best.sei, analysis.best.mei];
     if (confidence) fields.push(analysis.confidence.toFixed(2));
     return fields
-      .map((field) =>
-        field.includes(delimiter) || /["\r\n]/.test(field) ? `"${field.replaceAll('"', '""')}"` : field,
-      )
+      .map((field) => {
+        // Keep pasted text from being interpreted as a spreadsheet formula.
+        const value = spreadsheet && /^\s*[=+@-]/.test(field) ? "'" + field : field;
+        return value.includes(delimiter) || /["\r\n]/.test(value) ? `"${value.replaceAll('"', '""')}"` : value;
+      })
       .join(delimiter);
   });
   return [header.join(delimiter), ...lines].join("\n");
@@ -98,12 +100,12 @@ function serialize(rows: LineResult[], confidence: boolean, delimiter: string) {
 export function BatchResults({ rows }: { rows: LineResult[] }) {
   const [raw, setRaw] = useState(false);
   const [confidence, setConfidence] = useState(true);
-  const [expanded, setExpanded] = useState<LineResult | null>(null);
+  const [expanded, setExpanded] = useState<{ index: number; input: string } | null>(null);
 
   function download(format: "tsv" | "csv") {
-    const content = serialize(rows, confidence, format === "tsv" ? "\t" : ",");
+    const content = serialize(rows, confidence, format === "tsv" ? "\t" : ",", true);
     const link = document.createElement("a");
-    link.href = URL.createObjectURL(new Blob([content], { type: "text/plain;charset=utf-8" }));
+    link.href = URL.createObjectURL(new Blob(["\uFEFF", content], { type: "text/plain;charset=utf-8" }));
     link.download = `seimei-split-results.${format}`;
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
@@ -119,13 +121,15 @@ export function BatchResults({ rows }: { rows: LineResult[] }) {
             <input type="checkbox" checked={confidence} onChange={(e) => setConfidence(e.target.checked)} />
             信頼度
           </label>
-          <button onClick={() => download("tsv")}>TSV</button>
-          <button onClick={() => download("csv")}>CSV</button>
+          <button disabled={!rows.length} onClick={() => download("tsv")}>TSV</button>
+          <button disabled={!rows.length} onClick={() => download("csv")}>CSV</button>
         </div>
       </div>
       <div id="output" aria-live="polite">
         <div className="out">
-          {raw ? (
+          {!rows.length ? (
+            <p>氏名を入力すると結果が表示されます。</p>
+          ) : raw ? (
             <pre>{serialize(rows, confidence, "\t")}</pre>
           ) : (
             <table>
@@ -141,7 +145,7 @@ export function BatchResults({ rows }: { rows: LineResult[] }) {
               <tbody>
                 {rows.map((row, index) => {
                   const { input, analysis } = row;
-                  const open = expanded === row;
+                  const open = expanded?.index === index && expanded.input === input;
                   return (
                     <Fragment key={index}>
                       <tr>
@@ -154,7 +158,7 @@ export function BatchResults({ rows }: { rows: LineResult[] }) {
                           </td>
                         )}
                         <td>
-                          <button aria-expanded={open} onClick={() => setExpanded(open ? null : row)}>
+                          <button aria-expanded={open} onClick={() => setExpanded(open ? null : { index, input })}>
                             {open ? "閉じる" : "詳細"}
                           </button>
                         </td>

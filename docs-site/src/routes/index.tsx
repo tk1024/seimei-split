@@ -170,8 +170,8 @@ function Playground({ initial }: { initial: string }) {
               </>
             )}
           </form>
-          <div className="results" tabIndex={-1} ref={resultRef} aria-labelledby="title">
-            {multiple && first ? (
+          <div className="results" role="region" tabIndex={-1} ref={resultRef} aria-labelledby="title">
+            {multiple && seimei ? (
               <BatchResults rows={rows} />
             ) : (
               <>
@@ -193,7 +193,7 @@ function Playground({ initial }: { initial: string }) {
             )}
           </div>
         </div>
-        <CodePanel snippet={snippet} json={first ? JSON.stringify(result, null, 2) : "—"} />
+        <CodePanel snippet={snippet} json={first ? JSON.stringify(result, (_, value) => value === -Infinity ? "-Infinity" : value, 2) : "—"} />
       </div>
       <p className="private">
         <Icon name="shield" />
