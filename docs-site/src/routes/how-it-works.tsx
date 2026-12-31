@@ -1,5 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { CodeBlock } from "../components/CodeBlock";
+import { createFileRoute, Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/how-it-works")({
   component: HowItWorksPage,
@@ -7,198 +6,121 @@ export const Route = createFileRoute("/how-it-works")({
 
 function HowItWorksPage() {
   return (
-    <div className="max-w-3xl mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold mb-8">仕組み</h1>
+    <article className="doc">
+      <Link to="/">← Playground に戻る</Link>
+      <h1>分割の仕組み<span>.</span></h1>
 
-      <section className="mb-10">
-        <h2 className="text-xl font-bold mb-4">概要</h2>
-        <p className="text-sm leading-relaxed mb-3" style={{ color: "var(--text-secondary)" }}>
-          seimei-split は、日本語の氏名を姓と名に分割するライブラリです。
-          スペース区切りの入力はそのまま分割し、スペースなしの入力には辞書ベースのスコアリングアルゴリズムを使用します。
-        </p>
-      </section>
+      <h2>1. 空白を探す</h2>
+      <p>
+        「田中 太郎」のように氏名の途中に半角や全角の空白があれば、最初の空白の前を姓、後ろを名として扱います。
+        この場合は辞書を使わず、信頼度は 1.00 になります。
+      </p>
 
-      <section className="mb-10">
-        <h2 className="text-xl font-bold mb-4">スコアリングアルゴリズム</h2>
+      <h2>2. 区切る位置ごとに候補を比べる</h2>
+      <p>
+        空白がなければ、辞書の最大文字数に収まる範囲で、姓と名の組み合わせを採点します。
+        「田中太郎」には3通りの候補があり、姓と名がどちらも辞書にある「田中」と「太郎」が最高点になります。
+      </p>
+      <table>
+        <thead>
+          <tr><th>分割位置</th><th>姓</th><th>名</th><th>スコア</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>2文字目の後</td><td>田中</td><td>太郎</td><td><strong>10.30</strong></td></tr>
+          <tr><td>1文字目の後</td><td>田</td><td>中太郎</td><td>3.30</td></tr>
+          <tr><td>3文字目の後</td><td>田中太</td><td>郎</td><td>0.47</td></tr>
+        </tbody>
+      </table>
+      <p>
+        姓と名をそれぞれ辞書と照合して、次の点数を付けます。
+        <code>analyze</code> の候補では、姓の照合結果を <code>seiMatch</code>、名の照合結果を <code>meiMatch</code> で確認できます。
+      </p>
+      <table>
+        <thead>
+          <tr><th>照合結果</th><th>点数</th><th>条件</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>surface</td><td>4.0</td><td>表記が辞書と一致</td></tr>
+          <tr><td>folded</td><td>2.5</td><td>異体字をまとめると一致</td></tr>
+          <tr><td>reading</td><td>1.0</td><td>かなの入力が読みデータと一致</td></tr>
+          <tr><td>none</td><td>0</td><td>一致なし</td></tr>
+        </tbody>
+      </table>
+      <p>
+        「田中」と「太郎」はそれぞれ 4.0 点です。姓の表記が一致すると 0.5 点、姓と名の両方が一致すると 0.8 点を加えます。
+        さらに、姓と名がそれぞれ2文字なので 0.5 点ずつ加え、合計は 10.3 点です。
+        5文字なら 0.2 点、6文字以上なら 0.4 点を引きます。辞書に一致しない1文字の姓は採用しません。
+      </p>
+      <p>
+        漢字とかなが切り替わる位置が1か所なら、そこを区切りとする候補に加点します。
+        文字種の境界がない場合は、辞書にない側の先頭と末尾の文字が姓と名のどちらでよく使われるかを調べて点数を調整します。
+        このとき、姓か名の一方が1文字で辞書に一致し、もう一方が辞書にない場合は 1.5 点を引きます。
+      </p>
 
-        <div className="space-y-6">
-          <div>
-            <h3 className="font-bold mb-2">1. 候補列挙</h3>
-            <p className="text-sm leading-relaxed mb-3" style={{ color: "var(--text-secondary)" }}>
-              入力文字列の全ての分割位置を列挙します。例えば「田中太郎」（4文字）の場合:
-            </p>
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm border-collapse">
-                <thead>
-                  <tr className="border-b" style={{ borderColor: "var(--border)" }}>
-                    <th className="text-left py-2 px-3" style={{ color: "var(--text-tertiary)" }}>分割位置</th>
-                    <th className="text-left py-2 px-3" style={{ color: "var(--text-tertiary)" }}>姓</th>
-                    <th className="text-left py-2 px-3" style={{ color: "var(--text-tertiary)" }}>名</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr className="border-b" style={{ borderColor: "var(--border)" }}><td className="py-2 px-3">1</td><td className="py-2 px-3">田</td><td className="py-2 px-3">中太郎</td></tr>
-                  <tr className="border-b" style={{ borderColor: "var(--border)" }}><td className="py-2 px-3">2</td><td className="py-2 px-3">田中</td><td className="py-2 px-3">太郎</td></tr>
-                  <tr className="border-b" style={{ borderColor: "var(--border)" }}><td className="py-2 px-3">3</td><td className="py-2 px-3">田中太</td><td className="py-2 px-3">郎</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
+      <h2>3. 分割するかどうかを決める</h2>
+      <p>
+        通常は最高点が 6.0 以上で、次点との差が 1.0 以上あるかを確認します。
+        「田中太郎」は最高点が 10.3、次点との差が 7.0 で、姓も名も辞書に一致するため「田中」と「太郎」に分けます。
+        信頼度は判定の根拠を示す目安です。正解の確率を表す値ではありません。
+      </p>
+      <table>
+        <thead>
+          <tr><th>信頼度</th><th>判定の根拠</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1.00</td><td>空白、または辞書や文字種の境界に基づく強い根拠</td></tr>
+          <tr><td>0.80</td><td>文字種の境界、またはカタカナ姓の規則</td></tr>
+          <tr><td>0.75</td><td>姓が辞書に一致し、残りが名らしい表記</td></tr>
+          <tr><td>0.70</td><td>片方が表記、もう片方が読みだけで一致</td></tr>
+          <tr><td>0.01〜0.70</td><td>信頼度が低い候補からの推定</td></tr>
+          <tr><td>0</td><td>未分割</td></tr>
+        </tbody>
+      </table>
+      <p>
+        漢字とかなの境界で分ける候補は、漢字側の表記が辞書に一致し、最高点が 6.0 以上なら、次点との差が 0.5 以上でも採用します。
+        「ぺこら美奈子」のように、ひらがなの後に辞書と完全に一致する2文字以上の名が続く場合は、5.2 点以上で採用することもあります。
+        「ジャガー横田」のようなカタカナ姓の候補では、後半の漢字を姓の辞書と照合します。
+      </p>
+      <p>
+        姓だけが辞書に一致する場合でも、最高点が 4.5 以上で次点と 2.0 点以上の差があれば、残りの2〜3文字を名として扱えるか調べます。
+        この判定は文字種の境界がなく、かなだけではない入力が対象です。
+        名の先頭と末尾に多い文字の組み合わせか、敬称や役職名で終わっていないかも確認します。
+      </p>
+      <p>
+        根拠が足りなければ分割を見送ります。<code>allowLowConfidence</code> を <code>true</code> にすると、
+        採用可能な候補のうち最高点のものを返します。氏名ではないと判定した入力は分割しません。
+      </p>
 
-          <div>
-            <h3 className="font-bold mb-2">2. 辞書照合</h3>
-            <p className="text-sm leading-relaxed mb-3" style={{ color: "var(--text-secondary)" }}>
-              各候補の姓・名部分を辞書で照合します。3段階のマッチレベルがあります:
-            </p>
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm border-collapse">
-                <thead>
-                  <tr className="border-b" style={{ borderColor: "var(--border)" }}>
-                    <th className="text-left py-2 px-3" style={{ color: "var(--text-tertiary)" }}>マッチ種別</th>
-                    <th className="text-left py-2 px-3" style={{ color: "var(--text-tertiary)" }}>スコア</th>
-                    <th className="text-left py-2 px-3" style={{ color: "var(--text-tertiary)" }}>説明</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr className="border-b" style={{ borderColor: "var(--border)" }}>
-                    <td className="py-2 px-3 font-mono">surface</td>
-                    <td className="py-2 px-3 font-mono">4.0</td>
-                    <td className="py-2 px-3" style={{ color: "var(--text-secondary)" }}>辞書に完全一致</td>
-                  </tr>
-                  <tr className="border-b" style={{ borderColor: "var(--border)" }}>
-                    <td className="py-2 px-3 font-mono">folded</td>
-                    <td className="py-2 px-3 font-mono">2.5</td>
-                    <td className="py-2 px-3" style={{ color: "var(--text-secondary)" }}>異体字変換後に一致</td>
-                  </tr>
-                  <tr className="border-b" style={{ borderColor: "var(--border)" }}>
-                    <td className="py-2 px-3 font-mono">reading</td>
-                    <td className="py-2 px-3 font-mono">1.0</td>
-                    <td className="py-2 px-3" style={{ color: "var(--text-secondary)" }}>かな入力が既知の読みに一致</td>
-                  </tr>
-                  <tr className="border-b" style={{ borderColor: "var(--border)" }}>
-                    <td className="py-2 px-3 font-mono">none</td>
-                    <td className="py-2 px-3 font-mono">0</td>
-                    <td className="py-2 px-3" style={{ color: "var(--text-secondary)" }}>一致なし</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
+      <h2>異体字の扱い</h2>
+      <p>
+        旧字体や異体字は、辞書と照合するときに「齋」を「斎」、「髙」を「高」、「邊」を「辺」のようにまとめます。
+        分割結果には入力時の表記を残します。ほかにも、齊→斉、濱→浜、﨑→崎、德→徳、廣→広、嶋→島、國→国、澤→沢、櫻→桜、龍→竜などに対応しています。
+      </p>
+      <h2>辞書データ</h2>
+      <p>
+        同梱辞書には、<a href="https://clrd.ninjal.ac.jp/unidic/" target="_blank" rel="noopener">現代書き言葉 UniDic</a> から抽出した人名を収録しています。
+      </p>
+      <table>
+        <thead><tr><th>種別</th><th>件数</th></tr></thead>
+        <tbody>
+          <tr><td>姓</td><td>18,364</td></tr>
+          <tr><td>名</td><td>37,084</td></tr>
+          <tr><td>異体字の対応表</td><td>669</td></tr>
+          <tr><td>読みデータ（オプション）</td><td>26,289</td></tr>
+        </tbody>
+      </table>
 
-          <div>
-            <h3 className="font-bold mb-2">3. スコア計算</h3>
-            <p className="text-sm leading-relaxed mb-3" style={{ color: "var(--text-secondary)" }}>
-              各候補のスコアを以下の式で算出します:
-            </p>
-            <CodeBlock>{`score = matchScore(姓) + matchScore(名) + lengthScore(姓) + lengthScore(名) + pairBonus + 文字の統計`}</CodeBlock>
-            <ul className="mt-3 space-y-2 text-sm" style={{ color: "var(--text-secondary)" }}>
-              <li><strong className="font-semibold" style={{ color: "var(--text)" }}>matchScore:</strong> 辞書マッチスコア（上表参照）</li>
-              <li><strong className="font-semibold" style={{ color: "var(--text)" }}>lengthScore:</strong> 文字数に基づくボーナス/ペナルティ。2文字が最高（+0.5）、5文字以上はペナルティ（-0.2 ~ -0.4）</li>
-              <li><strong className="font-semibold" style={{ color: "var(--text)" }}>pairBonus:</strong> 姓名両方が辞書に一致すると +0.8</li>
-              <li><strong className="font-semibold" style={{ color: "var(--text)" }}>文字の統計:</strong> 文字種境界がない場合に、反対側に根拠のない 1 文字の一致を -1.5 し、辞書にない側を先頭字・末尾字の傾向で加減点</li>
-              <li><strong className="font-semibold" style={{ color: "var(--text)" }}>制約:</strong> 1文字姓は辞書ヒット必須。ヒットしない場合は候補から除外</li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="font-bold mb-2">4. 信頼度閾値</h3>
-            <p className="text-sm leading-relaxed mb-3" style={{ color: "var(--text-secondary)" }}>
-              最良候補が以下の条件を満たす場合に採用されます:
-            </p>
-            <ul className="space-y-1 text-sm" style={{ color: "var(--text-secondary)" }}>
-              <li>姓名の両方が辞書にあるか、文字種境界があること</li>
-              <li><code className="font-mono text-xs px-1 py-0.5 rounded" style={{ backgroundColor: "var(--bg-tertiary)" }}>score &gt;= 6.0</code> - 信頼度閾値</li>
-              <li><code className="font-mono text-xs px-1 py-0.5 rounded" style={{ backgroundColor: "var(--bg-tertiary)" }}>bestScore - secondBestScore &gt;= 1.0</code> - 十分な差</li>
-            </ul>
-            <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>
-              片側が読みだけの一致（読みデータ有効時）なら、同じ条件で信頼度 0.7 で採用します。ひらがな→漢字の境界で 2 文字以上の名が辞書にあれば、スコアが 6.0 に届かなくても 5.2 以上なら信頼度 0.8 で採用します。姓だけが辞書にある場合は、名が 2 文字以上、スコアが 4.5 以上、次点との差が 2.0 以上で、名の先頭字と末尾字の傾向が姓より名に近く、名が 3 文字以下で、全かなでなく、末尾が敬称や役職語でなければ信頼度 0.75 で採用します。
-            </p>
-            <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>
-              閾値を満たさない場合は未分割で返します。<code className="font-mono text-xs px-1 py-0.5 rounded" style={{ backgroundColor: "var(--bg-tertiary)" }}>allowLowConfidence: true</code> を指定するとベストエフォートの結果を返します。
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="mb-10">
-        <h2 className="text-xl font-bold mb-4">境界ヒューリスティック</h2>
-        <p className="text-sm leading-relaxed mb-3" style={{ color: "var(--text-secondary)" }}>
-          スペース区切りの入力（半角・全角スペース）はスペース位置で直接分割されます。辞書照合は行われないため、高速に処理されます。
-        </p>
-        <p className="text-sm leading-relaxed mb-3" style={{ color: "var(--text-secondary)" }}>
-          スペースなしの入力に対しては、文字種の変化も境界のヒントとして利用されます。
-          例えば「漢字→ひらがな」「漢字→カタカナ」の変化点は、姓と名の境界として有力な候補になります。
-        </p>
-      </section>
-
-      <section className="mb-10">
-        <h2 className="text-xl font-bold mb-4">異体字フォールディング</h2>
-        <p className="text-sm leading-relaxed mb-3" style={{ color: "var(--text-secondary)" }}>
-          旧字体・異体字は自動的に現代の標準字体にマッピングされて照合されます。これにより、異体字を含む名前でも正しく分割できます。
-        </p>
-        <div className="rounded-lg p-4 text-sm font-mono" style={{ backgroundColor: "var(--bg-secondary)", color: "var(--text-secondary)" }}>
-          齋→斎, 齊→斉, 邊→辺, 濱→浜, 﨑→崎, 髙→高, 德→徳, 廣→広, 嶋→島, 國→国, 澤→沢, 櫻→桜, 龍→竜 ...
-        </div>
-        <p className="mt-2 text-sm" style={{ color: "var(--text-secondary)" }}>
-          合計 669 件の異体字マッピングが含まれています。
-        </p>
-      </section>
-
-      <section className="mb-10">
-        <h2 className="text-xl font-bold mb-4">辞書データ</h2>
-        <p className="text-sm leading-relaxed mb-3" style={{ color: "var(--text-secondary)" }}>
-          同梱辞書は <a href="https://clrd.ninjal.ac.jp/unidic/" target="_blank" rel="noopener" className="underline" style={{ color: "var(--accent)" }}>UniDic</a>（現代書き言葉UniDic）から人名エントリを抽出したものです。
-        </p>
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm border-collapse">
-            <thead>
-              <tr className="border-b" style={{ borderColor: "var(--border)" }}>
-                <th className="text-left py-2 px-3" style={{ color: "var(--text-tertiary)" }}>種別</th>
-                <th className="text-left py-2 px-3" style={{ color: "var(--text-tertiary)" }}>件数</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr className="border-b" style={{ borderColor: "var(--border)" }}><td className="py-2 px-3">姓</td><td className="py-2 px-3 font-mono">18,364</td></tr>
-              <tr className="border-b" style={{ borderColor: "var(--border)" }}><td className="py-2 px-3">名</td><td className="py-2 px-3 font-mono">37,084</td></tr>
-              <tr className="border-b" style={{ borderColor: "var(--border)" }}><td className="py-2 px-3">異体字マッピング</td><td className="py-2 px-3 font-mono">669</td></tr>
-              <tr className="border-b" style={{ borderColor: "var(--border)" }}><td className="py-2 px-3">読みエントリ（オプション）</td><td className="py-2 px-3 font-mono">26,289</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section className="mb-10">
-        <h2 className="text-xl font-bold mb-4">バンドルサイズ</h2>
-        <p className="mb-3 text-sm">各エントリポイントが読み込む共通ファイルを含みます。gzip はファイルごとに圧縮レベル9で計測しました。</p>
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm border-collapse">
-            <thead>
-              <tr className="border-b" style={{ borderColor: "var(--border)" }}>
-                <th className="text-left py-2 px-3" style={{ color: "var(--text-tertiary)" }}>エントリポイント</th>
-                <th className="text-left py-2 px-3" style={{ color: "var(--text-tertiary)" }}>生サイズ</th>
-                <th className="text-left py-2 px-3" style={{ color: "var(--text-tertiary)" }}>gzip</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr className="border-b" style={{ borderColor: "var(--border)" }}>
-                <td className="py-2 px-3 font-mono">seimei-split</td>
-                <td className="py-2 px-3 font-mono">304 KB</td>
-                <td className="py-2 px-3 font-mono">120 KB</td>
-              </tr>
-              <tr className="border-b" style={{ borderColor: "var(--border)" }}>
-                <td className="py-2 px-3 font-mono">seimei-split/core</td>
-                <td className="py-2 px-3 font-mono">10.7 KB</td>
-                <td className="py-2 px-3 font-mono">4.8 KB</td>
-              </tr>
-              <tr className="border-b" style={{ borderColor: "var(--border)" }}>
-                <td className="py-2 px-3 font-mono">seimei-split/reading</td>
-                <td className="py-2 px-3 font-mono">76.6 KB</td>
-                <td className="py-2 px-3 font-mono">34.4 KB</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-    </div>
+      <h2>バンドルサイズ</h2>
+      <p>各エントリポイントが読み込む共通ファイルを含みます。gzip はファイルごとに圧縮レベル9で計測しました。</p>
+      <table>
+        <thead><tr><th>エントリポイント</th><th>圧縮前</th><th>gzip</th></tr></thead>
+        <tbody>
+          <tr><td>seimei-split</td><td>304 KB</td><td>120 KB</td></tr>
+          <tr><td>seimei-split/core</td><td>10.7 KB</td><td>4.8 KB</td></tr>
+          <tr><td>seimei-split/reading</td><td>76.6 KB</td><td>34.4 KB</td></tr>
+        </tbody>
+      </table>
+      <p><Link to="/docs">導入方法を読む →</Link></p>
+    </article>
   );
 }

@@ -4,7 +4,7 @@ import { RouterProvider, createRouter } from "@tanstack/react-router";
 import { routeTree } from "./routeTree.gen";
 import "./index.css";
 
-const router = createRouter({ routeTree, basepath: "/seimei-split" });
+const router = createRouter({ routeTree, scrollRestoration: true, basepath: "/seimei-split" });
 
 declare module "@tanstack/react-router" {
   interface Register {
