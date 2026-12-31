@@ -12,11 +12,12 @@ function DocsPage() {
       <Section id="features" title="特徴">
         <ul>
           <li><strong>TypeScriptネイティブ</strong> — 型推論とコード補完による型安全な開発</li>
-          <li><strong>空白のない氏名</strong> — 「田中太郎」から「田中」と「太郎」への自動分割</li>
-          <li><strong>旧字体・異体字</strong> — 「髙」と「高」を同じ字として照合し、入力時の表記を保持</li>
-          <li><strong>分割候補と信頼度</strong> — <code>analyze</code> による候補の比較と判定理由の確認</li>
-          <li><strong>オフライン動作</strong> — 同梱辞書を使い、氏名を外部に送信せずに処理</li>
-          <li><strong>同期 API</strong> — <code>split</code> の呼び出しと同時に姓と名を取得</li>
+          <li><strong>オフライン動作</strong> — 外部通信・APIキー不要</li>
+          <li><strong>軽量な圧縮辞書</strong> — 5万件以上の姓名を収録</li>
+          <li><strong>同期API</strong> — Node.js・ブラウザの両方に対応</li>
+          <li><strong>姓名の自動分割</strong> — 空白のない氏名や漢字・かなの混在に対応</li>
+          <li><strong>旧字体・異体字</strong> — 入力時の表記を保持した辞書照合</li>
+          <li><strong>分割候補の取得</strong> — スコア・信頼度・判定理由の取得</li>
         </ul>
         <p><Link to="/">Playground で試す →</Link></p>
       </Section>
