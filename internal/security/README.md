@@ -23,5 +23,6 @@ node internal/security/check-locks.mjs --docs-site
 - Dependabot は週次で更新を確認する。セキュリティ更新の PR が3日未満に作られた場合も CI の検査は適用する。期間経過後に Test を再実行する。監査は High 以上で失敗する。
 - Test の test と playground が両方成功した後、同じリポジトリから main に向けた Dependabot の署名済み単一コミットで、npm のパッチまたはマイナーと判定できるものだけを squash マージする。更新対象は署名済みメッセージで判定する。間接依存の個々のバージョン差分は分類しない。GitHub Actions とメジャー更新は手動で確認する。
 - 自動マージを保留するには Test 完了前に PR を Draft にするか、hold ラベルを付ける。別のチェックが未完了なら、完了後に Merge tested npm updates を再実行する。マージ用ジョブでは PR のコードを実行しない。
+- 辞書の生成時は Kotopack のソース ZIP を GitHub から取得し、キャッシュの再利用時も展開前に SHA-256 を照合する。更新時はソースを確認し、`internal/unidic/kotopack.ts` のコミットとハッシュ、Brotli のライセンス表記を一緒に確認する。コンパイルには本体で固定した TypeScript を使う。
 - UniDic の更新時は公式 ZIP と展開後の lex.csv を照合して internal/unidic/VERSION と lex.csv.sha256 を一緒に更新する。
 - 公開時はタグと package.json の版が一致する場合に限り、テストしたビルドを梱包する。公開ジョブは生成済みの tarball を OIDC で公開する。

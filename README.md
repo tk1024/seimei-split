@@ -132,9 +132,11 @@ score = matchScore(姓) + matchScore(名) + seiHitBonus + lengthScore + pairBonu
 
 | エントリポイント | 生サイズ | gzip |
 |---|---|---|
-| `seimei-split`（辞書同梱） | 304 KB | 120 KB |
-| `seimei-split/core`（辞書なし） | 10.7 KB | 4.8 KB |
-| `seimei-split/reading`（読みデータ） | 76.6 KB | 34.4 KB |
+| `seimei-split`（辞書同梱） | 171 KB | 110 KB |
+| `seimei-split/core`（辞書なし） | 10.6 KB | 4.8 KB |
+| `seimei-split/reading`（読みデータ） | 76.6 KB | 34.3 KB |
+
+姓名辞書は共通の接頭辞をまとめた後、[Kotopack](https://github.com/tk1024/kotopack) で Brotli 圧縮して JavaScript に同梱します。初回の読み込み時に同期的に展開するため、追加の通信は発生しません。
 
 読みデータは別エントリなので、`seimei-split/reading` を import しない限りバンドルに含まれません。
 
