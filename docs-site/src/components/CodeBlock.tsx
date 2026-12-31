@@ -45,9 +45,15 @@ export function CodeBlock({
   language?: string;
 }) {
   return (
-    <pre className="editor">
-      <code>{language === "bash" ? children : highlight(children)}</code>
-    </pre>
+    <div className="example editor">
+      <div className="row">
+        {language === "bash" ? "Terminal" : "TypeScript"}
+        <CopyButton text={children} />
+      </div>
+      <pre>
+        <code>{language === "bash" ? children : highlight(children)}</code>
+      </pre>
+    </div>
   );
 }
 

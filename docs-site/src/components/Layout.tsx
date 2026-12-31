@@ -1,10 +1,8 @@
 import { useEffect } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { useTheme } from "../lib/theme";
 import { Icon } from "./Icon";
 
 export function Layout({ children }: { children: React.ReactNode }) {
-  const { theme, toggle } = useTheme();
   const route = useRouterState({ select: (state) => state.matches.at(-1)?.routeId });
   useEffect(() => {
     const title =
@@ -80,12 +78,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
               </svg>
               <span>GitHub</span>
             </a>
-
-            <button aria-label="配色を切り替える" onClick={toggle} aria-pressed={theme === "dark"}>
-              <svg viewBox="0 0 24 24">
-                <path d="M21 14A9.4 9.4 0 1 1 10 3A9 9 0 0 0 21 14Z" />
-              </svg>
-            </button>
           </nav>
         </div>
       </header>
