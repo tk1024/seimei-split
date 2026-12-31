@@ -45,7 +45,16 @@ split("さとうはなこ"); // { sei: "さとう", mei: "はなこ" }`}</CodeBl
         <CodeBlock>{`import { analyze, type AnalyzeResult } from "seimei-split";
 
 const result: AnalyzeResult = analyze("田中太郎");
-const { best, confidence, reason, candidates } = result;`}</CodeBlock>
+const { best, confidence, reason, candidates } = result;
+
+// best       → { sei: "田中", mei: "太郎" }
+// confidence → 1
+// reason     → "dictionary"
+// candidates.length → 3
+// candidates[0] → {
+//   sei: "田中", mei: "太郎", score: 10.3,
+//   seiMatch: "surface", meiMatch: "surface"
+// }`}</CodeBlock>
         <p>
           <code>best</code> は採用した結果、<code>confidence</code> は信頼度、
           <code>reason</code> は判定理由です。<code>candidates</code> には候補がスコアの高い順に並びます。

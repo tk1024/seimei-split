@@ -27,7 +27,16 @@ split("田中 太郎");   // { sei: "田中", mei: "太郎" }
 split("さとうはなこ"); // { sei: "さとう", mei: "はなこ" }`}),F.jsxs(`p`,{children:[F.jsx(`code`,{children:`split`}),` は姓を `,F.jsx(`code`,{children:`sei`}),`、名を `,F.jsx(`code`,{children:`mei`}),` に入れて返します。 氏名の途中に空白があれば、最初の空白で分けます。 分割を見送った場合は、前後の空白を取り除いた入力全体が `,F.jsx(`code`,{children:`sei`}),` に入り、`,F.jsx(`code`,{children:`mei`}),` は空文字列になります。`]})]}),F.jsxs(xs,{id:`analyze`,title:`分割の理由と候補を調べる`,group:`応用`,children:[F.jsx(ts,{children:`import { analyze, type AnalyzeResult } from "seimei-split";
 
 const result: AnalyzeResult = analyze("田中太郎");
-const { best, confidence, reason, candidates } = result;`}),F.jsxs(`p`,{children:[F.jsx(`code`,{children:`best`}),` は採用した結果、`,F.jsx(`code`,{children:`confidence`}),` は信頼度、`,F.jsx(`code`,{children:`reason`}),` は判定理由です。`,F.jsx(`code`,{children:`candidates`}),` には候補がスコアの高い順に並びます。 カタカナ姓の規則が適用された場合など、先頭の候補と採用した結果が異なることがあります。`]}),F.jsx(`p`,{children:F.jsx(to,{to:`/how-it-works`,children:`分割の仕組みと信頼度の見方を読む →`})})]}),F.jsxs(xs,{id:`options`,title:`信頼度が低い場合の設定`,children:[F.jsx(ts,{children:`import { split } from "seimei-split";
+const { best, confidence, reason, candidates } = result;
+
+// best       → { sei: "田中", mei: "太郎" }
+// confidence → 1
+// reason     → "dictionary"
+// candidates.length → 3
+// candidates[0] → {
+//   sei: "田中", mei: "太郎", score: 10.3,
+//   seiMatch: "surface", meiMatch: "surface"
+// }`}),F.jsxs(`p`,{children:[F.jsx(`code`,{children:`best`}),` は採用した結果、`,F.jsx(`code`,{children:`confidence`}),` は信頼度、`,F.jsx(`code`,{children:`reason`}),` は判定理由です。`,F.jsx(`code`,{children:`candidates`}),` には候補がスコアの高い順に並びます。 カタカナ姓の規則が適用された場合など、先頭の候補と採用した結果が異なることがあります。`]}),F.jsx(`p`,{children:F.jsx(to,{to:`/how-it-works`,children:`分割の仕組みと信頼度の見方を読む →`})})]}),F.jsxs(xs,{id:`options`,title:`信頼度が低い場合の設定`,children:[F.jsx(ts,{children:`import { split } from "seimei-split";
 
 split("宝鐘マリン"); // { sei: "宝鐘マリン", mei: "" }
 split("宝鐘マリン", { allowLowConfidence: true });
